@@ -1,0 +1,61 @@
+CSCI1409 Option C — Instructor reference fixture
+
+Purpose: a technical demonstration of evaluation and CSV ingestion. The
+100 records are selected from two published datasets. They are not a newly
+collected student test set. They are not eligible evidence of independent
+student data collection under the final-project brief.
+
+Data: 100 real reviews as described by the dataset authors.
+Language groups: Russian 40, Kazakh 40, mixed 20. Every sentiment label
+(0 through 4) has 20 records overall. Language groups were assigned during
+AI-assisted selection, including code-switching and lexical mixing; they
+are not independently validated human annotations.
+Sentiment labels use the original 1–5 star rating minus one rather than
+independent sentiment annotations. Ratings and text can disagree.
+
+Source 1: Reviews Dataset by Yerassyl Zhanymkanov / akanat, 89 rows.
+https://github.com/akanat/russian_reviews_dataset
+https://github.com/akanat/russian_reviews_dataset/blob/master/data/reviews.zip
+Repository license: MIT. The archive is named kaspi_reviews.csv.
+Original row index is retained in source_id. Text, plus and minus
+fields were joined when populated; whitespace was normalized.
+
+Source 2: KazSAnDRA by Rustem Yeshpanov and Huseyin Atakan Varol, 11 rows.
+https://aclanthology.org/2024.lrec-main.844/
+https://github.com/IS2AI/KazSAnDRA/blob/main/dataset/10_sc_test.zip
+Dataset license: Creative Commons Attribution 4.0 International
+(https://creativecommons.org/licenses/by/4.0/).
+Only the Market domain of the published score-classification test
+partition was sampled. Original custom_id is retained in source_id;
+whitespace was normalized.
+
+Author identities are absent from the selected fields; overlap by author
+with any later training data cannot be verified. The complete source
+datasets and associated underlying marketplace must be excluded from
+training if this fixture is used as an independent technical reference.
+Rows were screened for obvious contact data and normalized-text duplicates.
+No review text was fabricated. This is an AI-prepared external reference.
+
+MIT license notice for Source 1 follows.
+
+MIT License
+
+Copyright (c) 2019 Yerassyl Zhanymkanov
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
