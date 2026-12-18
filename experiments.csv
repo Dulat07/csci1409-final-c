@@ -1,0 +1,8 @@
+run_id,model,variant,seed,epochs,batch_size,learning_rate,max_length,device,best_epoch,val_accuracy,val_macro_f1,duration_s,status,notes,command
+lstm_seed_42_1efc2cb2,LSTM,scratch,42,6,32,0.002,64,cpu,6,0.6,0.6220398860398861,1.483,completed,,python train_instructor_lstm.py --seed 42
+lstm_seed_123_695e6c6f,LSTM,scratch,123,6,32,0.002,64,cpu,6,0.6375,0.6420056980056981,1.112,completed,,python train_instructor_lstm.py --seed 123
+lstm_seed_2026_624f681b,LSTM,scratch,2026,6,32,0.002,64,cpu,6,0.575,0.5805783840266598,0.938,completed,,python train_instructor_lstm.py --seed 2026
+transformer_fine_tuned_seed_42_a408bf5f,DistilBERT,fine_tuned,42,3,8,3e-05,64,mps,3,0.625,0.6260897009966777,80.945,completed,revision=45c032ab32cc946ad88a166f7cb282f58c753c2e; trainable_parameters=135328517,python train_instructor_transformer.py --seed 42
+transformer_fine_tuned_seed_123_d37b4603,DistilBERT,fine_tuned,123,3,8,3e-05,64,mps,3,0.625,0.6251722849498156,37.403,completed,revision=45c032ab32cc946ad88a166f7cb282f58c753c2e; trainable_parameters=135328517,python train_instructor_transformer.py --seed 123
+transformer_fine_tuned_seed_2026_8ec7d1fc,DistilBERT,fine_tuned,2026,3,8,3e-05,64,mps,3,0.6,0.60539270720317,36.292,completed,revision=45c032ab32cc946ad88a166f7cb282f58c753c2e; trainable_parameters=135328517,python train_instructor_transformer.py --seed 2026
+transformer_frozen_seed_42_9ef6c4c3,DistilBERT,frozen,42,3,8,3e-05,64,mps,2,0.35,0.3053175680041352,8.04,completed,revision=45c032ab32cc946ad88a166f7cb282f58c753c2e; trainable_parameters=594437,python train_instructor_transformer.py --seed 42 --freeze

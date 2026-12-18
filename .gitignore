@@ -3,3 +3,7 @@ __pycache__/
 .DS_Store
 .env
 weights/
+
+/data/raw/
+/data/reference/instructor_train.csv
+/data/reference/instructor_validation.csv

@@ -1,0 +1,62 @@
+{
+  "data_role": "instructor_external_reference",
+  "reference_sha256": "d66bbcc4ce9a2d486660eaa9fdca8f79eb41dc7fa9f8abfeceb85bf742c32b62",
+  "runs": [
+    {
+      "run_id": "lstm_seed_42_1efc2cb2",
+      "model": "LSTM",
+      "variant": "scratch",
+      "seed": "42",
+      "val_macro_f1": "0.6220398860398861",
+      "device": "cpu"
+    },
+    {
+      "run_id": "lstm_seed_123_695e6c6f",
+      "model": "LSTM",
+      "variant": "scratch",
+      "seed": "123",
+      "val_macro_f1": "0.6420056980056981",
+      "device": "cpu"
+    },
+    {
+      "run_id": "lstm_seed_2026_624f681b",
+      "model": "LSTM",
+      "variant": "scratch",
+      "seed": "2026",
+      "val_macro_f1": "0.5805783840266598",
+      "device": "cpu"
+    },
+    {
+      "run_id": "transformer_fine_tuned_seed_42_a408bf5f",
+      "model": "DistilBERT",
+      "variant": "fine_tuned",
+      "seed": "42",
+      "val_macro_f1": "0.6260897009966777",
+      "device": "mps"
+    },
+    {
+      "run_id": "transformer_fine_tuned_seed_123_d37b4603",
+      "model": "DistilBERT",
+      "variant": "fine_tuned",
+      "seed": "123",
+      "val_macro_f1": "0.6251722849498156",
+      "device": "mps"
+    },
+    {
+      "run_id": "transformer_fine_tuned_seed_2026_8ec7d1fc",
+      "model": "DistilBERT",
+      "variant": "fine_tuned",
+      "seed": "2026",
+      "val_macro_f1": "0.60539270720317",
+      "device": "mps"
+    },
+    {
+      "run_id": "transformer_frozen_seed_42_9ef6c4c3",
+      "model": "DistilBERT",
+      "variant": "frozen",
+      "seed": "42",
+      "val_macro_f1": "0.3053175680041352",
+      "device": "mps"
+    }
+  ]
+}

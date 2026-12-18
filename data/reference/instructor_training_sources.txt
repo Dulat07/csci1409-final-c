@@ -1,0 +1,49 @@
+CSCI1409 Option C — Instructor demonstration training and validation data
+
+Purpose: technical demonstration using external datasets. This is not a
+student-collected dataset. Sentiment labels for Wildberries are original
+star ratings minus one. Darmm uses the five original sentiment categories.
+The Darmm source_type field is retained to identify synthetic samples.
+Language is the source corpus language, not a newly verified annotation.
+
+Source 1: Hplss / WB Review Dataset (Wildberries product reviews).
+https://huggingface.co/datasets/Hplss/wb-review-dataset
+License: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
+Revision: c207a9df3e78b0fbf22ece02dcafdd84481165b1
+Raw download:
+https://huggingface.co/datasets/Hplss/wb-review-dataset/resolve/c207a9df3e78b0fbf22ece02dcafdd84481165b1/filtered.csv
+
+Source 2: Darmm Sentiment KK.
+https://huggingface.co/datasets/Darmm/darmm-sentiment-kk
+License: Apache-2.0 (https://www.apache.org/licenses/LICENSE-2.0)
+Revision: fd6a5a7ae32463f4dfb816de2b93739abf619add
+Raw downloads:
+https://huggingface.co/datasets/Darmm/darmm-sentiment-kk/resolve/fd6a5a7ae32463f4dfb816de2b93739abf619add/data/train.jsonl
+https://huggingface.co/datasets/Darmm/darmm-sentiment-kk/resolve/fd6a5a7ae32463f4dfb816de2b93739abf619add/data/validation.jsonl
+
+Changes: filtering by domain and length, whitespace normalization,
+anonymized source identifiers, mapping original labels to integers,
+sampling with seed 1409 and removing normalized exact-duplicate text
+across train, validation and external reference. Wildberries uses at
+most one record per product across training and validation. Darmm uses
+its original train and validation partitions. No author identifiers
+are available; author-level leakage and provenance of all Darmm
+manual/crowdsourced rows cannot be independently verified.
+No model has been trained or evaluated in preparing this dataset.
+
+Train: 600 rows; 60 for each combination of 5 labels and 2 languages.
+Wildberries: 300 real reviews. Darmm: 81 manual, 115 crowdsourced,
+104 synthetic. Validation: 80 rows; 8 for each class and language,
+including 11 explicitly tagged synthetic records.
+The external reference set has 100 records and remains fixed.
+The test sources are excluded from the training files. Validation
+contains synthetic examples and may be unrepresentative of real reviews.
+
+Reproduction:
+Save the three original downloads in data/raw as wb.csv, kk_train.jsonl,
+and kk_val.jsonl. SHA-256 digests:
+wb.csv            eca8620637127841f3f8cc108ffbee839e18d0584de79ed5eef74c8e020b9cf6
+kk_train.jsonl    fa65e77018aa3e68747a5244e6783cd2e2462ced226ffb6601c2d960ae4ffb58
+kk_val.jsonl      c63ec0dfdb8bf15f5cbf93dd5e5abdd9ede59aabdb89f8cadbc06c71a0d9a31b
+
+python prepare_instructor_data.py --raw data/raw --reference data/reference/instructor_reference_reviews.csv --output data/reference
